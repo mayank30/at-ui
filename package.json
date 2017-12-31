@@ -8,12 +8,12 @@
     "node": ">=6"
   },
   "scripts": {
-    "dev": "node-dev build/dev-server",
+    "dev": "node init && node-dev build/dev-server",
     "lint": "eslint --ext .js,.vue src test/unit/specs test/e2e/specs",
     "dist": "npm run build:locale && npm run build:component && npm run build:doc",
-    "build:doc": "webpack --config build/webpack.prod.conf.js -p",
-    "build:component": "node build/component",
-    "build:locale": "node build/locale",
+    "build:doc": "node init && webpack --config build/webpack.prod.conf.js -p",
+    "build:component": "node init && node build/component",
+    "build:locale": "node init && node build/locale",
     "prepublish": "npm run build:locale && npm run build:component"
   },
   "repository": {
