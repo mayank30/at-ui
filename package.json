@@ -1,6 +1,6 @@
 {
   "name": "at-ui",
-  "version": "1.3.2",
+  "version": "1.3.3",
   "description": "A UI Component Library with Vue.js",
   "homepage": "https://at.aotu.io",
   "main": "dist/at.js",
@@ -8,12 +8,12 @@
     "node": ">=6"
   },
   "scripts": {
-    "dev": "nodemon build/dev-server",
+    "dev": "node init && nodemon build/dev-server",
     "lint": "eslint --ext .js,.vue src docs build --ignore-pattern src/stylesheet test/unit/specs test/e2e/specs",
     "dist": "npm run build:locale && npm run build:component && npm run build:doc",
-    "build:doc": "webpack --config build/webpack.prod.conf.js -p",
-    "build:component": "node build/component",
-    "build:locale": "node build/locale",
+    "build:doc": "node init && webpack --config build/webpack.prod.conf.js -p",
+    "build:component": "node init && node build/component",
+    "build:locale": "node init && node build/locale",
     "prepublish": "npm run build:locale && npm run build:component"
   },
   "repository": {
@@ -43,6 +43,7 @@
     "vue": "^2.5.13",
     "vue-i18n": "^7.4.1",
     "vue-router": "^2.8.1",
+    "deepmerge": "^2.0.1",
     "vue-template-compiler": "^2.5.13"
   },
   "devDependencies": {
@@ -57,7 +58,6 @@
     "connect-history-api-fallback": "^1.5.0",
     "cross-env": "^5.1.3",
     "css-loader": "^0.28.9",
-    "deepmerge": "^2.0.1",
     "eslint": "^4.16.0",
     "eslint-config-o2team": "^0.1.6",
     "eslint-loader": "^1.9.0",
